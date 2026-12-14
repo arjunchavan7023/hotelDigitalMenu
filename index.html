@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PuneHotel Menu</title>
+<meta name="claude:search" content="Digital food and bar menu for a sample hotel called PuneHotel, opened by scanning a table QR code. Scrolling page with line-art bottles behind the dark bar menu and dish illustrations in the food menu. Covers Maharashtrian non-veg with Marathi names, pizza, pasta, dimsum, sushi, mains, desserts, cocktails, wine, beer and spirits. Similar to a restaurant menu card or bar menu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Hanken+Grotesk:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500&family=Limelight&family=Josefin+Sans:wght@500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F3EDE0;--ink:#2B2A26;--muted:#6E6B5F;--gold:#C9A04A;--gold2:#F2D58A;--deep:#143A33;--chilli:#B5342B;--veg:#2E8B3D;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 60px)}
+body{margin:0;background:#0C2621;color:var(--ink);font:400 16px/1.45 "Hanken Grotesk",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0C2621;z-index:30}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0}
+svg.i{fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+.hero{position:relative;overflow:hidden;min-height:540px;display:grid;place-items:center;text-align:center;color:#fff;padding:60px 20px 190px;
+  background:linear-gradient(160deg,#1B4A40,#0A1D19)}
+.hero .bot{position:absolute;inset:auto 0 0;height:200px;background:var(--bottles) center bottom/auto 200px repeat-x;opacity:.7}
+.hc{position:relative}
+.foil{font:700 clamp(3rem,15vw,5rem)/1 Fraunces,Georgia,serif;color:transparent;
+  background:linear-gradient(100deg,#B58A32 20%,#FFF1BC 45%,#B58A32 70%) 100% 0/260% 100%;-webkit-background-clip:text;background-clip:text;animation:foil 3s .3s ease forwards}
+@keyframes foil{to{background-position:0 0}}
+.hero p{margin:12px 0 0;color:#CFE0DA}
+.ctas{display:flex;gap:12px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+.cta{padding:12px 26px;border-radius:99px;background:var(--gold);color:#241A05;font-weight:600;text-decoration:none;border:1.5px solid var(--gold);transition:transform .2s}
+.cta.alt{background:none;color:var(--gold2)}
+.cta:hover{transform:translateY(-2px)}
+.fl{position:absolute;width:56px;height:56px;opacity:0;animation:rise 1s forwards}
+.fl svg{width:100%;stroke:var(--gold2);stroke-width:2}
+@keyframes rise{from{transform:translateY(24px)}to{opacity:.55;transform:none}}
+
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:rgba(12,38,33,.97);border-bottom:1px solid rgba(201,160,74,.4);scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;padding:7px 14px;border-radius:99px;color:#CFE0DA;text-decoration:none;font-weight:500;font-size:.92rem;transition:background .25s,color .25s}
+.nav a.on{background:var(--gold);color:#241A05}
+
+.blk{padding:38px 16px 22px}
+.in{max-width:640px;margin:0 auto}
+.blk{--ink:#EDE2C8;--muted:#B3A98C;color:var(--ink)}
+.food{background:linear-gradient(rgba(10,22,19,.9),rgba(10,22,19,.95)),var(--dishes) 0 0/260px repeat}
+.blk+.blk{border-top:1px solid rgba(201,160,74,.25)}
+.bar{background:linear-gradient(rgba(10,22,19,.9),rgba(10,22,19,.95)),var(--bottles) center top/820px auto repeat-y}
+.bt{font-size:2.1rem;line-height:1.15;padding-bottom:12px;margin-bottom:22px;border-bottom:2px solid var(--gold)}
+.mount{position:relative;margin:0 0 26px;padding:16px 16px 6px;border:1px solid rgba(201,160,74,.35);background:rgba(255,255,255,.05)}
+.mount::before,.mount::after{content:"";position:absolute;width:24px;height:24px;background:var(--gold)}
+.mount::before{top:-1px;left:-1px;clip-path:polygon(0 0,100% 0,0 100%)}
+.mount::after{bottom:-1px;right:-1px;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mh h2{font-size:1.4rem;color:var(--gold2)}
+.note{margin:2px 0 0;color:var(--muted);font-size:.88rem}
+.ic{flex:none;width:68px;height:68px;border-radius:50%;background:var(--deep);display:grid;place-items:center;border:2px solid var(--gold)}
+.ic svg{width:42px;height:42px;stroke:var(--gold2);stroke-width:2.4}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:10px 0;border-top:1px dotted rgba(201,160,74,.28)}
+.row.nd{grid-template-columns:1fr auto}
+.row h3{font-size:1.05rem;font-weight:500}
+.row p{margin:1px 0 0;color:var(--muted);font-size:.88rem}
+.row p.mr{font:500 .95rem "Noto Sans Devanagari","Hanken Grotesk",sans-serif;color:var(--gold2)}
+.price{font-weight:600;white-space:nowrap}
+.dot{width:12px;height:12px;border:1.5px solid var(--veg);border-radius:3px;display:inline-grid;place-items:center;margin-top:6px}
+.dot::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--veg)}
+.dot.nv{border-color:var(--chilli)}.dot.nv::after{background:var(--chilli)}
+.pick{margin-left:8px;padding:1px 8px;border-radius:99px;background:var(--gold);color:#2A1D00;font:600 .7rem "Hanken Grotesk",sans-serif;vertical-align:middle}
+.fine{margin:0;color:var(--muted);font-size:.82rem;text-align:center}
+footer{background:#0C2621;color:#CFE0DA;text-align:center;padding:30px 20px calc(30px + env(safe-area-inset-bottom,0px));font-size:.9rem}
+footer b{display:block;font:700 1.4rem Fraunces,serif;color:var(--gold2);margin-bottom:6px}
+footer p{margin:4px 0}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+
+/* Bar menu: art-deco look, same green and gold theme */
+.bar .bt{font:400 2rem Limelight,Fraunces,serif;text-align:center;color:var(--gold);border:0;padding:0;margin-bottom:24px;letter-spacing:.04em}
+.bsec{margin-bottom:30px}
+.bsec>h2{font:600 1.05rem "Josefin Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);text-align:center;padding-bottom:10px;background:linear-gradient(90deg,transparent,rgba(201,160,74,.75),transparent) bottom/100% 1px no-repeat}
+.bn{margin:8px 0 6px;text-align:center;color:var(--muted);font:italic 500 1rem "Cormorant Garamond",serif}
+.frame{border:1.5px solid rgba(201,160,74,.75);border-radius:14px;padding:18px 18px 8px;outline:1px solid rgba(201,160,74,.35);outline-offset:-7px;background:rgba(0,0,0,.25)}
+.brow{display:flex;gap:12px;align-items:flex-start;padding:9px 0;break-inside:avoid}
+.bb{flex:1;min-width:0}
+.b1{display:flex;align-items:baseline;gap:8px}
+.b1 h3{font:600 .98rem "Josefin Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.b1 i{flex:1;min-width:12px;border-bottom:2px dotted rgba(201,160,74,.5);transform:translateY(-3px)}
+.b1 b{font:600 1.05rem "Josefin Sans",sans-serif;color:var(--gold2);white-space:nowrap}
+.bb p{margin:2px 0 0;font:italic 500 1.02rem/1.3 "Cormorant Garamond",serif;color:var(--muted)}
+.bi{flex:none;width:36px;height:36px;stroke:var(--gold);stroke-width:2.4;margin-top:2px}
+@media (min-width:520px){.cols{columns:2;column-gap:32px}}
+.bhero{text-align:center;padding-bottom:12px}
+.shk{width:min(320px,80%);height:auto}
+.deco{font:400 clamp(2.8rem,14vw,4.4rem)/1 Limelight,Fraunces,serif;color:var(--gold);letter-spacing:.03em}
+.tagl{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 26px;font:600 .8rem "Josefin Sans",sans-serif;letter-spacing:.22em;color:var(--gold2)}
+.tagl span{flex:1;max-width:56px;border-top:1.5px solid rgba(201,160,74,.7)}
+.gal{display:flex;gap:10px}
+.pn{flex:1;aspect-ratio:3/4;overflow:hidden;border:1.5px solid rgba(201,160,74,.75);border-radius:70px 70px 10px 10px;background:radial-gradient(circle at 50% 28%,#33291A,#0A0F0E 72%)}
+.pn svg{width:100%;height:100%}
+.cheers{margin:6px auto 0;width:150px;height:150px;border-radius:50%;border:1.5px solid var(--gold);outline:1px dashed rgba(201,160,74,.5);outline-offset:-8px;display:grid;place-content:center;text-align:center;color:var(--gold);font:600 .9rem "Josefin Sans",sans-serif;letter-spacing:.3em}
+.cheers svg{width:46px;height:46px;stroke:var(--gold2);stroke-width:2.4;margin:0 auto 6px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="bot"></div><div id="fl"></div>
+  <div class="hc">
+    <h1 class="foil">PuneHotel</h1>
+    <p>Food and bar menu</p>
+    <div class="ctas"><a class="cta" href="#nonveg">Food menu</a><a class="cta alt" href="#bar-top">Bar menu</a></div>
+  </div>
+</header>
+<nav class="nav" id="nav" aria-label="Menu sections"></nav>
+<main id="main"></main>
+<footer><b>PuneHotel</b><p>FC Road, Pune, Maharashtra 411004</p><p>Wi-Fi: PuneHotel_Guest · Password: welcome123</p></footer>
+<script>
+// Row format: "Name|price|v or n or blank|description|Marathi name". A trailing * on the name marks a chef's pick.
+const TAX = "Additional government taxes apply on the above rates.";
+const BAR = TAX + " Standard measure is 30 ml. Please drink responsibly. Alcohol is served only to guests of legal drinking age.";
+const PAGES = [
+ {id:"nonveg", t:"Maharashtrian non-veg", g:"Food", s:[
+  {h:"Mutton / मटण", r:["Mutton Curry*|300|n||मटण करी","Mutton Masala|320|n||मटण मसाला","Mutton Fry / Dry|300|n||मटण फ्राय / ड्राय","Aalni Fry / Kharda Fry|300|n||आळणी फ्राय / खर्डा फ्राय","Aalni Soup / Kharda Soup|60|n||आळणी सूप / खर्डा सूप","Rassa Bowl|60|n||रस्सा वाटी"]},
+  {h:"Boiler Chicken / बॉयलर चिकन", r:["Chicken Curry|180|n||चिकन करी","Chicken Masala|200|n||चिकन मसाला","Chicken Fry / Dry|180|n||चिकन फ्राय / ड्राय","Butter Chicken Masala|220|n||बटर चिकन मसाला","Kharda Fry / Aalni Fry|180|n||खर्डा फ्राय / आळणी फ्राय"]},
+  {h:"Gavran Chicken / गावरान चिकन", r:["Gav. Chicken Curry*|230|n||गावरान चिकन करी","Gav. Chicken Masala|250|n||गावरान चिकन मसाला","Gav. Chicken Fry / Dry|230|n||गावरान चिकन फ्राय / ड्राय","Gav. Kharda Fry / Aalni Fry|230|n||गावरान चिकन खर्डा फ्राय / आळणी फ्राय"]}]},
+ {id:"salad-pizza-pasta", t:"Salad, pizza and pasta", g:"Food", s:[
+  {h:"Salad", r:["House Taco Salad|649|v|Romaine, corn, beans, cucumber, tomato, pepper, chipotle coriander dressing. Add chicken +₹100","Caesar Salad|649|v|Romaine, house croutons, parmesan shavings. Add chicken +₹100","Granny Smith and Pecan|649|v|Green apple, cranberries, pine nuts, arugula, honey vinaigrette"]},
+  {h:"Pizza", r:["Margherita|849|v|Classic","Wild Mushroom and Spinach|849|v|Trio of mushroom, wilted spinach, truffle oil. Add chicken +₹100","The Farm House|849|v|Broccoli, asparagus, French beans, zucchini, pesto"]},
+  {h:"Pasta", r:["Rigatoni Arrabbiata|849|v|Burrata, basil oil. Add chicken +₹100","Linguine Aglio e Olio|849|v|Parmesan crisp, garlic flakes, olives. Add chicken +₹100","Champignon Parmesan Spaghetti|849|v|Creamy cheese sauce, fresh mushroom. Add chicken +₹100"]}]},
+ {id:"dimsum-sushi", t:"Dimsum and sushi", g:"Food", s:[
+  {h:"Dimsum", r:["Mushroom Har Gao|599|v|Scallion and garlic dip","Edamame Truffle|649|v|Creamy edamame, truffle oil","Cream Cheese Dumpling|699|v|Truffle chilli mayo","Crispy Mushroom Bao|699|v|Truffle chilli mayo","Chicken Gyoza|649|n|Chilli oil, green garlic","Korean Chicken Bao|699|n|Gochujang chicken, pagi kimchi, chilli mayo","Prawns Crystal|799|n|Garlic chives, sriracha oil"]},
+  {h:"Sushi", r:["Cucumber and Avocado|749|v|Wasabi mayo, wasabi paste","Tofu Maki|749|v|Tofu, cucumber, citrus mayo","Tempura Asparagus|799|v|Asparagus, black sesame","Teriyaki Chicken|849|n|Teriyaki sauce, sesame seeds","Ebi Roll|1199|n|Prawns, crab stick, sriracha mayo","Rainbow|1399|n|Prawns, crab stick, salmon, hamachi, avocado"]}]},
+ {id:"mains-desserts", t:"Mains and desserts", g:"Food", s:[
+  {h:"Mains", r:["Asian Rice Bowl Veg|799|v|Street style wok fried rice. Add chicken +₹100","Asian Noodle Bowl Veg|799|v|Street style wok fried noodles. Add chicken +₹100","Burmese Peas and Stuffed Kulcha|799|v|Curried yellow peas, scallion kulcha","Thai Curry (Red / Green)|849|v|Jasmine rice, vegetables. Add chicken +₹100","Dal Makhani Platter*|999|v|Slow-cooked lentils, chur chur naan, paneer tikka, mint coriander chutney","Indonesian Fried Rice|899|n|Sunny side up, chicken satay, prawn crackers","Dum Biryani Chicken|1099|n|Kolkata style","Butter Chicken Platter|1199|n|Tandoori chicken, mini naan, coriander thecha"]},
+  {h:"Desserts", r:["Tiramisu|699|v|Savoiardi, coffee cream, Kahlua","Tres Leches|699|v|Trio of milk, vanilla sponge","NY Cheesecake|699|v|Citrus cheesecake, chocolate sand","Flourless Chocolate Brownie|699|v|Double chocolate brownie, vanilla ice cream","Crème Brûlée|699|v|Vanilla cream, caramelised sugar, fresh fruits"]}]},
+ {id:"cocktails", t:"Cocktails", g:"Bar", dark:1, f:BAR, s:[
+  {h:"Signature cocktails", n:"Price per drink", r:["Nitro Black Russian|1100","Jasmine Sour|1100","El Dorado|1100","Gondhoraj Sgroppino|1100"]},
+  {h:"Classic cocktails", n:"Price per drink", r:["Bull Frog|1400","LIT|1200","Sangria|1000","Whisky Sour|900||Whisky, lemon juice, simple syrup, bitters","Old Fashioned|900||Bourbon, sugar, bitters, orange peel","Cosmopolitan|900||Vodka, triple sec, cranberry, lime","Negroni|900||Gin, Campari, sweet vermouth","Classic Martini|900||Gin, dry vermouth, olive or twist","Margarita|900||Tequila, lime juice, triple sec","Mojito|900||White rum, lime, mint, sugar, soda water","Daiquiri|900||White rum, lime juice, simple syrup"]},
+  {h:"Sharing cocktails", n:"Serves 6 to 8", r:["Bulldog Lit|7700","Berry G&T|6600","Baywatch|5500"]}]},
+ {id:"beer", t:"Beer and breezer", g:"Bar", f:BAR, s:[
+  {h:"Beer", n:"Price per bottle", r:["Corona|800","Hoegaarden|800","Budweiser|500","Kingfisher Lager|400","Heineken Silver|400"]},
+  {h:"Bacardi Breezer", n:"Price per bottle", r:["Cranberry|400","Jamaican Passion|400"]}]},
+ {id:"whisky", t:"Whisky", g:"Bar", f:BAR+" Bottle prices shown. Ask your server for 30 ml pour prices.", s:[
+  {h:"Single malt", n:"Price per bottle", r:["Lagavulin 16 Y.O|40000","Glenlivet 18 Y.O|40000","Singleton 18 Y.O|40000","Aberlour Highland 12 Y.O|25000","Glenlivet 15 Y.O|25000","Singleton 15 Y.O|25000","Aberfeldy 12 Y.O|22000","Talisker|22000","Glenlivet 12 Y.O|20000","Singleton 12 Y.O|18000"]},
+  {h:"Blended scotch", n:"Price per bottle", r:["J.W. Blue Label|60000","Royal Salute 21 Y.O|50000","Dewar’s 21 Y.O|","Dewar’s 18 Y.O|","J.W. Gold Label|24000","Chivas Regal 18 Y.O|20000","J.W. Double Black|17000","Chivas Regal 12 Y.O|15000","J.W. Black Label|14000","Dewar’s 12 Y.O|14000","Ballantine’s 12 Y.O|","Dewar’s 15 Y.O|","Black & White|","J&B Rare|","Ballantine’s Finest|","Black Dog|","Dewar’s White Label|","J.W. Red Label|"]},
+  {h:"American and Irish whisky", n:"Price per bottle", r:["Gentleman Jack|","Jack Daniel’s|","Jack Daniel’s Apple|","Jack Daniel’s Fire|","Jack Daniel’s Honey|","Jameson|","Jim Beam White|"]}]},
+ {id:"spirits", t:"Vodka, gin and rum", g:"Bar", f:BAR+" Bottle prices shown. Ask your server for 30 ml pour prices.", s:[
+  {h:"Vodka", n:"Price per bottle", r:["Beluga|20000","Grey Goose|16000","Belvedere|15000","Ciroc|15000","Absolut Elyx|","Absolut|"]},
+  {h:"Gin", n:"Price per bottle", r:["Roku|","Hendrick’s|","Tanqueray|","Monkey 47|","Bombay Sapphire|","Stranger & Sons|","Beefeater|"]},
+  {h:"Rum", n:"Price per bottle", r:["Bacardi Limon|","Bacardi White|","Bacardi Black|","Captain Morgan|"]}]},
+ {id:"liqueurs", t:"Tequila, cognac and liqueurs", g:"Bar", f:BAR+" Bottle prices shown. Ask your server for 30 ml pour prices.", s:[
+  {h:"Tequila", n:"Price per bottle", r:["Clase Azul Reposado|120000","Don Julio Reposado|","Don Julio Blanco|","Patrón Reposado|","Patrón Silver|","1800 Silver|","Don Angel Tequila|","Jose Gold|","Jose Silver|"]},
+  {h:"Cognac", n:"Price per bottle", r:["Hennessy XO|70000","Rémy Martin VSOP|","Hennessy VSOP|","Hennessy VS|"]},
+  {h:"Liqueurs", n:"Price per bottle", r:["Jägermeister|","Sambuca|","Absinthe|","Baileys|","Kahlúa|"]}]},
+ {id:"wine", t:"Wine, aperitifs and shooters", g:"Bar", f:BAR, s:[
+  {h:"Aperitifs", n:"Price per bottle", r:["Aperol|12000","Campari|12000","Martini Extra Dry|12000","Martini Bianco|12000","Martini Rosso|12000"]},
+  {h:"Wine", n:"Price per bottle", r:["Fratelli Rosé|4500","Fratelli Classic Chenin|4000","Fratelli Classic Shiraz|4000","Jacob’s Creek Chardonnay|5000","Jacob’s Creek Shiraz|5000"]},
+  {h:"Sparkling and champagne", n:"Price per bottle", r:["Fratelli Noi|5000","Chandon Brut|8000","Moët & Chandon Brut|25000","Dom Pérignon|55000"]},
+  {h:"Shooters", n:"Price per shot", r:["Jagerbomb|1000","Pickleback|800","Habanero Limoncello|800","Tapacho|800"]}]},
+ {id:"soft", t:"Mocktails and soft drinks", g:"Bar", dark:1, f:"Additional government taxes apply on the above rates.", s:[
+  {h:"Mocktails", r:["Apple Kaffir Cooler|","Watermelon Basil Smash|","Mojo Coco|","Pink Peru|","Virgin Mojito|"]},
+  {h:"Very soft", r:["Red Bull|350","Canned Juice|300","Sparkling Water|250","Ginger Ale|250","Tonic Water|200","Fresh Lime|200","Diet Coke|200","Soft Aerated Beverage|200","Evocus Drinking Water|150","Packaged Drinking Water|100"]}]}
+];
+
+const inr = n => "₹" + (+n).toLocaleString("en-IN");
+const ICONS = {
+ bowl:'<path d="M8 30h48a24 24 0 0 1-48 0z"/><path d="M22 22c0-4 4-4 4-9M32 22c0-4 4-4 4-9M42 22c0-4 4-4 4-9"/>',
+ salad:'<path d="M8 34h48a24 18 0 0 1-48 0z"/><path d="M16 34c0-10 8-12 12-6 2-10 12-12 14-2 6-4 10 2 8 8"/>',
+ pizza:'<path d="M8 14q24-10 48 0L32 58z"/><circle cx="26" cy="26" r="3"/><circle cx="38" cy="26" r="3"/><circle cx="32" cy="40" r="3"/>',
+ dimsum:'<path d="M6 32h52v4a26 18 0 0 1-52 0z"/><path d="M12 32c0-10 8-14 10-14s10 4 10 14M34 32c0-10 8-14 10-14s10 4 10 14"/>',
+ sushi:'<ellipse cx="20" cy="36" rx="14" ry="16"/><circle cx="20" cy="36" r="6"/><ellipse cx="44" cy="30" rx="14" ry="16"/><circle cx="44" cy="30" r="6"/>',
+ plate:'<circle cx="38" cy="34" r="20"/><circle cx="38" cy="34" r="12"/><path d="M6 8v18M12 8v18M9 8v18M9 26v30"/>',
+ dessert:'<path d="M8 48l48-8V28L8 32z"/><path d="M8 32l12-10 36 6M20 22l-2 10"/><circle cx="46" cy="14" r="5"/>',
+ martini:'<path d="M10 10h44L32 36zM32 36v20M20 56h24"/><circle cx="40" cy="16" r="3"/>',
+ wine:'<path d="M24 6h16v14c0 8 8 10 8 22v16H16V42c0-12 8-14 8-22z"/><rect x="20" y="36" width="24" height="14"/>',
+ whisky:'<path d="M26 4h12v12c0 6 12 8 12 18v24H14V34c0-10 12-12 12-18z"/><rect x="20" y="34" width="24" height="16"/>',
+ beer:'<path d="M10 16h30v40H10z"/><path d="M40 24h8a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-8"/><path d="M10 16c0-6 10-6 10 0s10-6 10 0 10-6 10 0"/>'
+};
+const icon = k => `<svg class="i" viewBox="0 0 64 64" aria-hidden="true">${ICONS[k]}</svg>`;
+const pickIcon = h => /salad/i.test(h)?"salad":/pizza|pasta/i.test(h)?"pizza":/dimsum/i.test(h)?"dimsum":/sushi/i.test(h)?"sushi":/mains/i.test(h)?"plate":/dessert/i.test(h)?"dessert":
+  /cocktail|mocktail|soft/i.test(h)?"martini":/wine|aperitif|sparkling/i.test(h)?"wine":/beer|shoot/i.test(h)?"beer":/malt|scotch|american|vodka|gin|rum|tequila|cognac|liqueur/i.test(h)?"whisky":"bowl";
+
+// Line-art bottles for the bar background (inline, so no outside images are needed)
+const bottles = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 300"><g fill="rgba(201,160,74,.12)" stroke="#C9A04A" stroke-width="2" stroke-linejoin="round">
+<g transform="translate(20,10)"><path d="M22 0h12v70c0 18 22 30 22 62v140a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V132c0-32 22-44 22-62z"/><rect x="6" y="170" width="44" height="60"/></g>
+<g transform="translate(110,62)"><path d="M24 0h22v26c0 10 24 14 24 34v160a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V60c0-20 24-24 24-34z"/><rect x="8" y="110" width="54" height="70"/></g>
+<g transform="translate(205,108)"><path d="M0 0h110L63 82v90h30v10H17v-10h30V82z"/></g>
+<g transform="translate(350,10)"><path d="M20 0h16v90c0 16 20 28 20 60v122a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V150c0-32 20-44 20-60z"/><rect x="6" y="190" width="44" height="50"/></g>
+<g transform="translate(445,186)"><path d="M0 0h84l-8 104H8z"/><rect x="22" y="40" width="22" height="22"/></g>
+<g transform="translate(560,2)"><path d="M16 0h14v80c0 12 16 20 16 50v150a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V130c0-30 16-38 16-50z"/><rect x="6" y="180" width="34" height="56"/></g>
+<g transform="translate(660,10)"><path d="M22 0h12v70c0 18 22 30 22 62v140a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V132c0-32 22-44 22-62z"/><rect x="6" y="170" width="44" height="60"/></g>
+<g transform="translate(750,62)"><path d="M24 0h22v26c0 10 24 14 24 34v160a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V60c0-20 24-24 24-34z"/><rect x="8" y="110" width="54" height="70"/></g>
+<g transform="translate(836,186)"><path d="M0 0h84l-8 104H8z"/></g></g></svg>`;
+// Faint dish pattern for the food pages
+const dishes = `<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260"><g fill="none" stroke="#C9A04A" stroke-opacity=".14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(14,14)">${ICONS.bowl}</g><g transform="translate(150,40)">${ICONS.pizza}</g><g transform="translate(50,150)">${ICONS.sushi}</g><g transform="translate(180,170)">${ICONS.dessert}</g></g></svg>`;
+const uri = s => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+document.documentElement.style.setProperty("--bottles", uri(bottles));
+document.documentElement.style.setProperty("--dishes", uri(dishes));
+
+// Floating dishes in the hero
+const spots = [["8%","14%","bowl"],["78%","10%","pizza"],["20%","58%","sushi"],["70%","50%","dessert"],["46%","8%","dimsum"]];
+document.getElementById("fl").innerHTML = spots.map(([x,y,k],i)=>`<div class="fl" style="left:${x};top:${y};animation-delay:${1+i*.18}s">${icon(k)}</div>`).join("");
+
+const row = s => {
+  let [n,p,t,d,m] = s.split("|"); const pick = n.endsWith("*"); if (pick) n = n.slice(0,-1);
+  const dot = t ? `<span class="dot ${t==="n"?"nv":""}" role="img" aria-label="${t==="n"?"Non-vegetarian":"Vegetarian"}"></span>` : "";
+  return `<div class="row${t?"":" nd"}">${dot}<div><h3>${n}${pick?'<span class="pick">Chef’s pick</span>':""}</h3>${m?`<p class="mr">${m}</p>`:""}${d?`<p>${d}</p>`:""}</div><b class="price">${+p?inr(p):"Ask"}</b></div>`;
+};
+const fsec = s => `<div class="mount"><div class="mh"><div><h2>${s.h}</h2>${s.n?`<p class="note">${s.n}</p>`:""}</div><div class="ic">${icon(pickIcon(s.h))}</div></div>${s.r.map(row).join("")}</div>`;
+
+ICONS.rocks = '<path d="M16 14h32l-4 38H20z"/><rect x="24" y="26" width="10" height="10"/><rect x="34" y="32" width="8" height="8"/>';
+ICONS.tall = '<path d="M20 8h24l-4 48H24z"/><path d="M38 4l8-4M26 26h12"/>';
+ICONS.cheers = '<path d="M10 12h18l-3 20c-1 6-11 6-12 0zM36 12h18l-3 20c-1 6-11 6-12 0zM19 38v14M45 38v14M12 54h14M38 54h14"/>';
+const bsec = s => {
+  const sig = /signature/i.test(s.h), ic = ["rocks","tall","martini","martini"];
+  const plain = s.r.every(r => !r.split("|")[3]);
+  const rows = s.r.map((r,i) => { const [n,p,,d] = r.split("|");
+    return `<div class="brow">${sig?`<svg class="i bi" viewBox="0 0 64 64" aria-hidden="true">${ICONS[ic[i%4]]}</svg>`:""}<div class="bb"><div class="b1"><h3>${n}</h3><i></i><b>${+p?inr(p):"Ask"}</b></div>${d?`<p>${d}</p>`:""}</div></div>`; }).join("");
+  return `<div class="bsec${/classic/i.test(s.h)?" frame":""}"><h2>${s.h}</h2>${s.n?`<p class="bn">${s.n}</p>`:""}<div class="${plain?"cols":""}">${rows}</div></div>`;
+};
+const sec = (s, bar) => bar ? bsec(s) : fsec(s);
+const G = 'stroke="#F2D58A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+const bokeh = '<circle cx="20" cy="30" r="14" fill="#C9A04A" opacity=".18"/><circle cx="100" cy="22" r="10" fill="#C9A04A" opacity=".22"/><circle cx="92" cy="60" r="16" fill="#C9A04A" opacity=".12"/>';
+const panels = [
+ `<path d="M26 70h68l-6 62H32z" fill="#B5651D" fill-opacity=".85" ${G}/><rect x="40" y="78" width="20" height="20" fill="#fff" fill-opacity=".3" ${G}/><rect x="62" y="90" width="18" height="18" fill="#fff" fill-opacity=".3" ${G}/><path d="M70 70q20-30 26-34l4 8q-12 14-18 26z" fill="#E88A1A"/>`,
+ `<path d="M22 60h76a38 30 0 0 1-76 0z" fill="#E9A93B" fill-opacity=".9" ${G}/><path d="M26 63h68" stroke="#fff" stroke-opacity=".5" stroke-width="5"/><path d="M60 90v42M42 136h36" ${G}/><circle cx="48" cy="56" r="5" fill="#B5342B"/>`,
+ `<path d="M38 52h44l-5 84H43z" fill="#CFE8B5" fill-opacity=".4" ${G}/><circle cx="56" cy="104" r="9" fill="#8BC34A" fill-opacity=".8"/><circle cx="66" cy="124" r="8" fill="#8BC34A" fill-opacity=".8"/><circle cx="86" cy="48" r="14" fill="#8BC34A"/><circle cx="86" cy="48" r="9" fill="none" stroke="#fff" stroke-opacity=".6"/><path d="M50 52c-4-14 4-22 10-24 2 12-2 20-10 24z" fill="#3E9B4F"/>`
+];
+const barHero = `<section class="blk bar bhero" id="bar-top"><div class="in">
+<svg class="shk" viewBox="0 0 300 120" aria-hidden="true"><g fill="none" ${G}><path d="M40 100l76-40M52 78l66-30M70 112l54-34M260 100l-76-40M248 78l-66-30M230 112l-54-34"/><path d="M142 14h16v10h-16zM136 24h28l-4 78h-20z"/><path d="M140 44h20M139 64h22"/></g></svg>
+<h2 class="deco">BAR MENU</h2><p class="tagl"><span></span>GOOD DRINKS · GOOD TIMES<span></span></p>
+<div class="gal">${panels.map(p=>`<div class="pn"><svg viewBox="0 0 120 160" aria-hidden="true">${bokeh}${p}</svg></div>`).join("")}</div></div></section>`;
+const barEnd = `<div class="blk bar" style="padding-top:0"><div class="in"><div class="cheers"><svg class="i" viewBox="0 0 64 64" aria-hidden="true">${ICONS.cheers}</svg>CHEERS<br>ENJOY</div></div></div>`;
+document.getElementById("main").innerHTML = PAGES.map(p => (p.id==="cocktails"?barHero:"") +
+  `<section class="blk ${p.g==="Bar"?"bar":"food"}" id="${p.id}"><div class="in"><h2 class="bt">${p.t}</h2>${p.s.map(x=>sec(x,p.g==="Bar")).join("")}<p class="fine">${p.f||TAX}</p></div></section>` + (p.id==="soft"?barEnd:"")).join("");
+document.getElementById("nav").innerHTML = PAGES.map(p=>`<a href="#${p.id}">${p.t}</a>`).join("");
+
+// Highlight the section being read
+const links = [...document.querySelectorAll(".nav a")];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  links.forEach(a => { const on = a.getAttribute("href")==="#"+e.target.id; a.classList.toggle("on", on); if (on) a.scrollIntoView({inline:"center",block:"nearest"}); });
+}), {rootMargin:"-30% 0px -65% 0px"});
+document.querySelectorAll(".blk").forEach(s => io.observe(s));
+
+// Scroll to a section when a button or tab is tapped (works inside the hosted page)
+const jump = (id, smooth) => { const el = document.getElementById(id); if (el) el.scrollIntoView({behavior: smooth ? "smooth" : "auto", block: "start"}); return !!el; };
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[href^='#']"); if (!a) return;
+  const id = a.getAttribute("href").slice(1);
+  if (jump(id, true)) { e.preventDefault(); try { history.replaceState(null, "", "#" + id); } catch (_) {} }
+});
+if (location.hash) jump(location.hash.slice(1), false);
+</script>
+</body>
+</html>
